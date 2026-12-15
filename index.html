@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Shockwave Clicker</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 40px; background: #1a1a1a; color: #fff; }
+    #score { font-size: 3rem; margin: 20px 0; }
+    button { padding: 15px 30px; font-size: 1.2rem; background: #007bff; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+    button:active { transform: scale(0.98); }
+    #msg { margin-top: 20px; opacity: 0; transition: opacity 0.3s; }
+  </style>
+</head>
+<body>
+  <h1>Shockwave Clicker</h1>
+  <div id="score">0</div>
+  <button id="btn">КЛИК</button>
+  <div id="msg"></div>
+
+  <script>
+    let score = 0;
+    const btn = document.getElementById('btn');
+    const scoreEl = document.getElementById('score');
+    const msgEl = document.getElementById('msg');
+
+    btn.addEventListener('click', () => {
+      score++;
+      scoreEl.textContent = score;
+      msgEl.textContent = 'Энергия растёт!';
+      msgEl.style.opacity = '1';
+      setTimeout(() => { msgEl.style.opacity = '0'; }, 1000);
+    });
+  </script>
+</body>
+</html>
